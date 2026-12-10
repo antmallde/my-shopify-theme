@@ -104,6 +104,11 @@
                 </small>
               </div>
             {%- else -%}
+              {% render 'cart-express-notice',
+                heading: section.settings.express_heading,
+                text: section.settings.express_text,
+                until: section.settings.express_until
+              %}
               <div class="cart__ctas" {{ block.shopify_attributes }}>
                 <button
                   type="submit"
@@ -138,6 +143,29 @@
   "name": "t:sections.main-cart-footer.name",
   "class": "cart__footer-wrapper",
   "settings": [
+    {
+      "type": "header",
+      "content": "Express-Hinweis (UPS)"
+    },
+    {
+      "type": "text",
+      "id": "express_heading",
+      "label": "Überschrift",
+      "default": "Nur Expressversand mit UPS Express"
+    },
+    {
+      "type": "textarea",
+      "id": "express_text",
+      "label": "Text",
+      "default": "Wegen der aktuellen Temperaturen und der Black-Friday-Woche versenden wir diese und nächste Woche ausschließlich mit UPS Express. Im Checkout steht nur diese Versandart zur Verfügung."
+    },
+    {
+      "type": "text",
+      "id": "express_until",
+      "label": "Letzter Tag (JJJJ-MM-TT)",
+      "info": "Danach verschwindet der Hinweis automatisch.",
+      "default": "2026-12-06"
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",

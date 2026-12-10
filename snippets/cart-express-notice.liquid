@@ -1,0 +1,42 @@
+{%- doc -%}
+  Hinweis: nur UPS Express (Temperaturen + Black Friday).
+  Erscheint, sobald ein Artikel OHNE Tag "Modular" im Warenkorb liegt und das Enddatum noch nicht überschritten ist.
+
+  @param {string} [heading]
+  @param {string} [text]
+  @param {string} [until] - letzter Tag der Aktion, Format JJJJ-MM-TT
+{%- enddoc -%}
+
+{%- assign notice_until = until | default: '2026-12-06' -%}
+{%- assign notice_heading = heading | default: 'Nur Expressversand mit UPS Express' -%}
+{%- assign notice_text = text | default: 'Wegen der aktuellen Temperaturen und der Black-Friday-Woche versenden wir diese und nächste Woche ausschließlich mit UPS Express. Im Checkout steht nur diese Versandart zur Verfügung.' -%}
+{%- assign today = 'now' | date: '%Y-%m-%d' -%}
+
+{%- assign needs_express = false -%}
+{%- for item in cart.items -%}
+  {%- unless item.product.tags contains 'Modular' -%}
+    {%- assign needs_express = true -%}
+  {%- endunless -%}
+{%- endfor -%}
+
+{%- if needs_express and today <= notice_until -%}
+  <div class="cart-express-notice" role="note">
+    <p class="cart-express-notice__heading">{{ notice_heading }}</p>
+    <p class="cart-express-notice__text">{{ notice_text }}</p>
+    <p class="cart-express-notice__until">Gilt bis einschließlich {{ notice_until | date: '%d.%m.%Y' }}. Reine Bestellungen aus dem Modular-System sind ausgenommen.</p>
+  </div>
+  <style>
+    .cart-express-notice {
+      border: 2px solid #b3261e;
+      background: #fdecea;
+      color: #3b0b08;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      margin: 0 0 1.5rem;
+      text-align: left;
+    }
+    .cart-express-notice p { margin: 0; }
+    .cart-express-notice__heading { font-weight: 700; font-size: 1.05em; margin-bottom: 0.4rem !important; }
+    .cart-express-notice__until { font-size: 0.85em; margin-top: 0.6rem !important; opacity: 0.85; }
+  </style>
+{%- endif -%}
